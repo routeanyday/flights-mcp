@@ -5,7 +5,7 @@
 - **Hosted Remote MCP (Streamable HTTP):** `https://routeanyday.com/mcp`
 - **REST API (OpenAPI 3.1):** `https://routeanyday.com/v1/openapi.json`
 - **Agent Setup (`llms.txt`):** `https://routeanyday.com/llms.txt`
-- **Live Web Search & Docs:** [routeanyday.com](https://routeanyday.com) · [Flight MCP Guide](https://routeanyday.com/guides/flight-search-mcp) · [Free Flight API Guide](https://routeanyday.com/guides/free-flight-search-api)
+- **Live Web Search & Docs:** [routeanyday.com](https://routeanyday.com) · [Flight MCP Guide](https://routeanyday.com/guides/flight-mcp-server) · [Free Flight API Guide](https://routeanyday.com/guides/free-flight-search-api)
 - **Full Travel Suite (Flights + Hotels + Airbnb + Tours + eSIM):** [routeanyday/travel](https://github.com/routeanyday/travel)
 
 ---
