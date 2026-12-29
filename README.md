@@ -77,6 +77,7 @@ https://routeanyday.com/v1/openapi.json
 |---|---|
 | `search_places` | Resolve city names, airports, multi-airport metro codes (`LON`, `NYC`, `TYO`, `BKK`), and coordinates |
 | `search_flights` | Search live one-way or round-trip fares across 1,000+ airlines & LCCs with stops, baggage kg, duration, price insights, and booking URLs |
+| `search_cheapest_dates` | Scan daily lowest one-way or round-trip fares across a flexible window (up to 62 days) with `low`/`typical`/`high` price ratings and booking URLs |
 | `get_offer_details` | Inspect full fare & seller metadata for a shortlisted `offer_id` |
 | `get_booking_link` | Compare live seller quotes (airline direct, Kiwi.com, OTAs) and retrieve verified checkout links |
 
