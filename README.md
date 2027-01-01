@@ -1,12 +1,12 @@
 # Flights MCP — Free Flight Search MCP Server & REST API
 
-**Free real-time flight search MCP server & REST API for AI agents and developers.** Query live one-way and round-trip fares across **1,000+ legacy airlines and budget carriers** (Ryanair, VietJet, AirAsia, Wizz, Kiwi meta-search) with exact carry-on/checked bag weights, layover timelines, price insights, and verified booking links — **no API key or credit card required**.
+**Free real-time flight search MCP server & REST API for AI agents and developers.** Query live one-way, round-trip, and multi-city/open-jaw fares across **1,000+ legacy airlines and budget carriers** (Ryanair, VietJet, AirAsia, Wizz, Kiwi meta-search) with specific `flight_number` lookup, flexible-date price calendars, exact carry-on/checked bag weights, layover timelines, price insights, and verified booking links — **no API key or credit card required**.
 
 - **Hosted Remote MCP (Streamable HTTP):** `https://routeanyday.com/mcp`
 - **REST API (OpenAPI 3.1):** `https://routeanyday.com/v1/openapi.json`
 - **Agent Setup (`llms.txt`):** `https://routeanyday.com/llms.txt`
 - **Live Web Search & Docs:** [routeanyday.com](https://routeanyday.com) · [Flight MCP Guide](https://routeanyday.com/guides/flight-mcp-server) · [Free Flight API Guide](https://routeanyday.com/guides/free-flight-search-api)
-- **Full Travel Suite (Flights + Hotels + Airbnb + Tours + eSIM):** [routeanyday/travel](https://github.com/routeanyday/travel)
+- **Full Travel Suite (Flights + Hotels + Airbnb + Tours + Restaurants + eSIM):** [routeanyday/travel](https://github.com/routeanyday/travel)
 
 ---
 
@@ -15,7 +15,7 @@
 - **Zero setup, hosted remote MCP:** Connect directly to `https://routeanyday.com/mcp` — no local Docker, Node, or Python server to run or maintain.
 - **Live fares + budget carriers:** Combines major legacy airlines with low-cost carriers (`deep_search: true` unlocks deeper LCC & mixed-carrier combos).
 - **Real baggage & timelines:** Returns exact carry-on / checked bag counts and kg weights, layover airports and durations, and interactive MCP App timeline cards in supported hosts.
-- **Generous free tier:** **30 live searches/day** with no signup, or **120/day (1,500/month)** with a free Google or GitHub API key at [routeanyday.com/account](https://routeanyday.com/account) (or 1-click bot Device Flow via `POST /v1/auth/device`). Commercial prepaid packs start at $12 one-time for 10,000 non-expiring searches ($1.20/1k).
+- **Generous free tier:** **30 live searches/day** with no signup, or **120/day (1,500/month)** with a free Google or GitHub API key at [routeanyday.com/account](https://routeanyday.com/account) (or 1-click bot Device Flow via `POST /v1/auth/device`). Commercial prepaid packs start at $12 one-time for 10,000 non-expiring credits ($1.20/1k, excluding applicable tax).
 
 ---
 
@@ -76,7 +76,7 @@ https://routeanyday.com/v1/openapi.json
 | Tool | What it does |
 |---|---|
 | `search_places` | Resolve city names, airports, multi-airport metro codes (`LON`, `NYC`, `TYO`, `BKK`), and coordinates |
-| `search_flights` | Search live one-way or round-trip fares across 1,000+ airlines & LCCs with stops, baggage kg, duration, price insights, and booking URLs |
+| `search_flights` | Search live one-way, round-trip, or multi-city/open-jaw (`segments`) fares across 1,000+ airlines & LCCs (including specific `flight_number` lookup) with stops, baggage kg, duration, price insights, and booking URLs |
 | `search_cheapest_dates` | Scan daily lowest one-way or round-trip fares across a flexible window (up to 62 days) with `low`/`typical`/`high` price ratings and booking URLs |
 | `get_offer_details` | Inspect full fare & seller metadata for a shortlisted `offer_id` |
 | `get_booking_link` | Compare live seller quotes (airline direct, Kiwi.com, OTAs) and retrieve verified checkout links |
@@ -89,6 +89,8 @@ https://routeanyday.com/v1/openapi.json
 | `destination` | `string` | Destination city name or 3-letter IATA code (e.g. `BCN`, `SGN`, `TYO`) |
 | `departure_date` | `string` | Outbound date in `YYYY-MM-DD` format |
 | `return_date` | `string` | Optional return date (`YYYY-MM-DD`) for round-trip flights |
+| `segments` | `object[]` | Optional 2–6 legs `[{"origin":"LON","destination":"TYO","departure_date":"2027-03-10"}, ...]` for multi-city / open-jaw itineraries |
+| `flight_number` | `string` | Optional specific flight number filter (e.g. `"BA 177"` or `"BA 177, BA 178"`) to look up and compare OTA/airline seller prices |
 | `passengers` | `object` | `{"adults": 1, "children": 0, "infants": 0}` |
 | `cabin` | `string` | `economy` (default), `premium_economy`, `business`, or `first` |
 | `max_stops` | `integer` | `0` for nonstop only, `1` for up to 1 stop per direction, etc. |
@@ -148,6 +150,7 @@ Agents and CLIs can obtain a user's free API key (`120/day`, `1,500/month`) with
 
 - *"Find nonstop round-trip flights from Bangkok to Ho Chi Minh City for 2 adults next month, cheapest first, with carry-on baggage details."*
 - *"Compare direct flights from New York to Lisbon in May excluding ultra-low-cost carriers, and check if current prices are low or typical."*
+- *"Search a multi-city itinerary LON → TYO on Mar 10 and OSA → LON on Mar 20, or check live seller prices for flight BA 177 on Mar 10."*
 - *"Run a deep flight search from London to Barcelona next weekend including Ryanair, Vueling, and easyJet."*
 
 ---
